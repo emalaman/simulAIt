@@ -1,0 +1,26 @@
+{
+  "name": "simulait",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SaaS de simulados educacionais gerados por IA",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:shared": "npm run build -w @simulait/shared",
+    "dev:api": "npm run dev -w @simulait/api",
+    "dev:web": "npm run dev -w @simulait/web",
+    "dev": "npm run build:shared && concurrently \"npm:dev:api\" \"npm:dev:web\"",
+    "start": "./start.sh",
+    "stop": "./stop.sh",
+    "status": "./status.sh",
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "prisma:migrate": "npm run prisma:migrate -w @simulait/api",
+    "prisma:generate": "npm run prisma:generate -w @simulait/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

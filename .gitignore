@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.next/
+build/
+coverage/
+
+# environment files — never commit real secrets
+.env
+.env.local
+.env.*.local
+apps/api/.env
+apps/web/.env
+
+# local file storage (MVP)
+uploads/
+
+# runtime: PID and log files from start/stop scripts
+.run/
+
+# prisma
+apps/api/prisma/*.db
+
+# logs / OS
+*.log
+.DS_Store
